@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheena Mary — Systems Architect, Aspiring Data Analyst</title>
+<!--
+  ============================================================
+  HOW TO CUSTOMIZE THIS FILE
+  ============================================================
+  1. PHOTO: search for "PLACEHOLDER-AVATAR" — replace the div
+     with <img src="your-photo.jpg" class="avatar-img"> once you
+     have a photo file sitting next to this HTML file.
+  2. REFERENCES: search for "REFERENCE 1" and "REFERENCE 2" —
+     swap in real names, titles, quotes, LinkedIn URLs, photos.
+  3. PROJECTS: search for "PROJECT PLACEHOLDER" — replace with
+     your real data analytics projects as you build them.
+  4. To publish: upload this single file to GitHub Pages, Netlify
+     Drop (netlify.com/drop), or Vercel — all free, no build step.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E17;
+    --bg-alt:#0D1220;
+    --surface:#131A2B;
+    --surface-2:#1A2338;
+    --border:#26304A;
+    --text:#E8ECF4;
+    --text-muted:#8B94AC;
+    --accent:#4C9EFF;
+    --accent-soft:rgba(76,158,255,0.12);
+    --amber:#FFB454;
+    --teal:#3DDC97;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--accent);color:#0A0E17;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,14,23,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{
+    font-family:var(--font-display);font-weight:700;font-size:20px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo-mark{
+    width:34px;height:34px;border-radius:8px;
+    background:linear-gradient(135deg,var(--accent),var(--teal));
+    display:flex;align-items:center;justify-content:center;
+    color:#0A0E17;font-size:14px;font-weight:700;
+  }
+  .nav-links{display:flex;gap:32px;font-size:14px;color:var(--text-muted);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-cta{
+    font-family:var(--font-mono);font-size:13px;
+    border:1px solid var(--accent);color:var(--accent);
+    padding:8px 16px;border-radius:6px;transition:all .2s;
+  }
+  .nav-cta:hover{background:var(--accent);color:#0A0E17;}
+  @media(max-width:760px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:90px 0 80px;}
+  .hero .wrap{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;
+    color:var(--teal);text-transform:uppercase;margin-bottom:18px;display:block;
+  }
+  .hero h1{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-.01em;
+    margin-bottom:20px;
+  }
+  .hero h1 span{color:var(--accent);}
+  .hero p.pitch{color:var(--text-muted);font-size:17px;max-width:480px;margin-bottom:32px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono);font-size:14px;padding:13px 22px;border-radius:7px;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s;
+  }
+  .btn-primary{background:var(--accent);color:#0A0E17;font-weight:700;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--accent-soft);}
+  .btn-secondary{border:1px solid var(--border);color:var(--text);}
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* Query panel signature element */
+  .query-panel{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    font-family:var(--font-mono);font-size:13px;overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .query-panel .bar{
+    display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--border);
+    background:var(--surface-2);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot:nth-child(1){background:#FF6B6B;}
+  .dot:nth-child(2){background:#FFB454;}
+  .dot:nth-child(3){background:#3DDC97;}
+  .query-panel .body{padding:22px 20px;color:var(--text);}
+  .query-panel .cmd{color:var(--text-muted);}
+  .query-panel .cmd .kw{color:var(--accent);}
+  .query-panel .cmd .str{color:var(--teal);}
+  .query-table{width:100%;margin-top:16px;border-collapse:collapse;font-size:12.5px;}
+  .query-table th{
+    text-align:left;color:var(--text-muted);font-weight:500;
+    padding:6px 8px;border-bottom:1px solid var(--border);
+  }
+  .query-table td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,0.04);}
+  .query-table .idx{color:var(--amber);}
+  .query-table .val{color:var(--teal);}
+  .query-panel .note{color:var(--text-muted);margin-top:16px;}
+  .cursor{
+    display:inline-block;width:7px;height:14px;background:var(--accent);
+    margin-left:2px;animation:blink 1s step-end infinite;vertical-align:middle;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:88px 0;border-top:1px solid var(--border);}
+  .section-head{margin-bottom:48px;}
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-family:var(--font-display);font-size:clamp(26px,3vw,34px);font-weight:600;}
+  .section-head p{color:var(--text-muted);margin-top:10px;max-width:560px;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:start;}
+  .avatar-wrap{
+    width:180px;height:180px;border-radius:16px;
+    background:var(--surface-2);
+    border:2px dashed var(--border);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:var(--text-muted);
+    position:relative;overflow:hidden;
+  }
+  .avatar-wrap svg{width:38px;height:38px;stroke:var(--accent);opacity:.8;}
+  .avatar-hint{font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);letter-spacing:.02em;}
+  .about-text p{color:var(--text-muted);margin-bottom:14px;font-size:15.5px;}
+  .about-text strong{color:var(--text);}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .tag{
+    font-family:var(--font-mono);font-size:12px;color:var(--accent);
+    border:1px solid var(--accent);background:var(--accent-soft);
+    padding:5px 11px;border-radius:20px;
+  }
+  @media(max-width:640px){.about-grid{grid-template-columns:1fr;}.avatar-wrap{width:120px;height:120px;}.avatar-wrap svg{width:28px;height:28px;}.avatar-hint{font-size:10px;}}
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .timeline{position:relative;padding-left:52px;}
+  .timeline::before{
+    content:'';position:absolute;left:19px;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(var(--accent),var(--border));
+  }
+  .t-item{position:relative;margin-bottom:42px;}
+  .t-item:last-child{margin-bottom:0;}
+  .t-num{
+    position:absolute;left:-52px;top:0;width:40px;height:40px;border-radius:10px;
+    background:var(--surface);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:13px;color:var(--accent);
+  }
+  .t-item h3{font-family:var(--font-display);font-size:19px;font-weight:600;margin-bottom:4px;}
+  .t-item .role{color:var(--accent);font-size:14px;font-family:var(--font-mono);margin-bottom:6px;display:block;}
+  .t-item .period{color:var(--text-muted);font-size:12.5px;font-family:var(--font-mono);margin-bottom:10px;display:block;}
+  .t-item p{color:var(--text-muted);font-size:15px;max-width:600px;}
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+  .cert-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:24px;transition:border-color .2s,transform .2s;
+  }
+  .cert-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .cert-icon{
+    width:38px;height:38px;border-radius:8px;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;color:var(--accent);
+    font-family:var(--font-mono);font-size:14px;font-weight:700;margin-bottom:16px;
+  }
+  .cert-card h4{font-size:15.5px;font-weight:600;margin-bottom:6px;}
+  .cert-card span{color:var(--text-muted);font-size:13px;font-family:var(--font-mono);}
+
+  /* ---------- REFERENCES ---------- */
+  .ref-note{
+    font-family:var(--font-mono);font-size:12.5px;color:var(--amber);
+    border:1px dashed var(--amber);background:rgba(255,180,84,0.06);
+    padding:12px 16px;border-radius:8px;margin-bottom:32px;display:inline-block;
+  }
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+  .ref-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px;
+  }
+  .ref-top{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .ref-avatar{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--surface-2);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);color:var(--text-muted);font-weight:600;
+  }
+  .ref-name{font-weight:600;font-size:15px;}
+  .ref-title{color:var(--text-muted);font-size:12.5px;}
+  .ref-quote{color:var(--text-muted);font-size:14.5px;font-style:italic;margin-bottom:16px;}
+  .ref-linkedin{
+    font-family:var(--font-mono);font-size:12px;color:var(--accent);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+
+  /* ---------- ASPIRATIONS ---------- */
+  .aspire-intro{color:var(--text-muted);font-size:16px;max-width:640px;margin-bottom:36px;}
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+  .proj-card{
+    background:var(--surface);border:1px dashed var(--border);border-radius:12px;
+    padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .proj-tag{
+    font-family:var(--font-mono);font-size:11px;color:var(--teal);
+    text-transform:uppercase;letter-spacing:.06em;
+  }
+  .proj-card h4{font-size:16px;font-weight:600;margin:10px 0 8px;}
+  .proj-card p{color:var(--text-muted);font-size:13.5px;}
+  .proj-status{
+    font-family:var(--font-mono);font-size:11.5px;color:var(--amber);margin-top:14px;
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{padding:70px 0 40px;border-top:1px solid var(--border);}
+  .contact-box{
+    background:linear-gradient(135deg,var(--surface),var(--surface-2));
+    border:1px solid var(--border);border-radius:16px;
+    padding:48px;text-align:center;margin-bottom:40px;
+  }
+  .contact-box h2{font-family:var(--font-display);font-size:clamp(24px,3.4vw,32px);margin-bottom:14px;}
+  .contact-box p{color:var(--text-muted);margin-bottom:26px;}
+  .foot-bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    color:var(--text-muted);font-size:13px;font-family:var(--font-mono);
+  }
+  .foot-bottom a:hover{color:var(--accent);}
+
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .about-grid{gap:28px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><div class="logo-mark">SM</div>Sheena Mary</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#references">References</a>
+      <a href="#aspirations">Aspirations</a>
+    </div>
+    <a class="nav-cta" href="mailto:sheenamary2011@gmail.com">say hello →</a>
+  </div>
+</nav>
+
+<!-- ---------- HERO ---------- -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">// technical business analyst · systems architect</span>
+      <h1>Architecting systems.<br>Bridging business<br><span>and technology.</span></h1>
+      <p class="pitch">I'm a Systems Architect and Technical Business Analyst with 13+ years translating complex business requirements into resilient, cloud-native platforms — backed by a deep Java engineering foundation across both RDBMS and NoSQL data layers. Now I'm extending that same analytical rigor into data analytics.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="mailto:sheenamary2011@gmail.com">Email me</a>
+        <a class="btn btn-secondary" href="#experience">View experience</a>
+      </div>
+    </div>
+
+    <div class="query-panel">
+      <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <div class="body">
+        <div class="cmd"><span class="kw">SELECT</span> skill, years <span class="kw">FROM</span> sheena.career<br><span class="kw">WHERE</span> domain = <span class="str">'insurance_fintech'</span>;</div>
+        <table class="query-table">
+          <tr><th>id</th><th>skill</th><th>experience</th></tr>
+          <tr><td class="idx">01</td><td>System Architecture</td><td class="val">6+ yrs</td></tr>
+          <tr><td class="idx">02</td><td>Technical BA</td><td class="val">4+ yrs</td></tr>
+          <tr><td class="idx">03</td><td>Java · RDBMS · NoSQL</td><td class="val">13+ yrs</td></tr>
+          <tr><td class="idx">04</td><td>Data Analytics</td><td class="val">learning</td></tr>
+        </table>
+        <div class="note">-- 4 rows returned. row 04 is where I'm headed next<span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ---------- ABOUT ---------- -->
+<section id="about">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="eyebrow">01 · about</span>
+      <h2>The short version</h2>
+    </div>
+    <div class="about-grid">
+      <!-- PLACEHOLDER-AVATAR: replace this entire div with <img src="your-photo.jpg" class="avatar-img" style="width:100%;height:100%;object-fit:cover;border-radius:16px;"> -->
+      <div class="avatar-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path></svg>
+        <span class="avatar-hint">add photo</span>
+      </div>
+      <div class="about-text">
+        <p><strong>Systems Architect & Technical Business Analyst</strong> with 13+ years of experience, most recently architecting a London Insurance Market central settlement and digitization platform on AWS — owning system design, requirements translation, and stakeholder alignment end to end.</p>
+        <p>That architecture and BA work stands on a strong engineering foundation: 13+ years of hands-on Java development across both <strong>relational (RDBMS)</strong> and <strong>NoSQL</strong> data layers. It's that depth — knowing how systems are actually built — that makes the architecture and analysis credible, not just theoretical.</p>
+        <p>Based in St. John's, NL, Canada. Outside of work: rock painting, guitar lessons, and gardening.</p>
+        <div class="tag-row">
+          <span class="tag">System Architecture</span>
+          <span class="tag">Technical BA</span>
+          <span class="tag">Requirements & Stakeholder Analysis</span>
+          <span class="tag">Java · Spring Boot</span>
+          <span class="tag">RDBMS (PostgreSQL)</span>
+          <span class="tag">NoSQL (DynamoDB)</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Python (learning)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- EXPERIENCE ---------- -->
+<section id="experience">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="eyebrow">02 · experience</span>
+      <h2>From requirements to architecture</h2>
+      <p>Three roles, growing in scope: from engineering delivery to owning system design and stakeholder alignment.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-num">01</div>
+        <h3>DXC Technology</h3>
+        <span class="role">System Architect / Technical BA</span>
+        <span class="period">Feb 2022 – Mar 2026</span>
+        <p>Owned system architecture and technical business analysis for a London Insurance Market central settlement and digitization platform on AWS — translating business and regulatory requirements into system design, driving stakeholder alignment, and defining the technical roadmap for a high-stakes financial services domain.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-num">02</div>
+        <h3>Cognizant Technology Solutions</h3>
+        <span class="role">Senior Java Developer</span>
+        <span class="period"></span>
+        <p>Built the engineering foundation this career is architected on: production Java systems for the Northwestern Mutual engagement, spanning Spring Boot services, relational data design, and enterprise integration patterns.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-num">03</div>
+        <h3>Wipro Technologies</h3>
+        <span class="role">Project Engineer</span>
+        <span class="period"></span>
+        <p>Started my career on the Philips eCommerce platform, learning the full project lifecycle from requirements through delivery — the earliest roots of the analyst mindset I bring to architecture work today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- CERTIFICATIONS ---------- -->
+<section id="certifications">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="eyebrow">03 · certifications & education</span>
+      <h2>Credentials</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">AWS</div>
+        <h4>AWS Certified Developer – Associate</h4>
+        <span>Amazon Web Services</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">AWS</div>
+        <h4>AWS Certified Cloud Practitioner</h4>
+        <span>Amazon Web Services</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">M.T</div>
+        <h4>M.Tech, Software Systems</h4>
+        <span>Graduate Degree</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">B.T</div>
+        <h4>B.Tech, Computer Science & Engineering</h4>
+        <span>Undergraduate Degree</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- REFERENCES ---------- -->
+<section id="references">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="eyebrow">04 · references</span>
+      <h2>What people say</h2>
+    </div>
+    <span class="ref-note">⚠ placeholder content — replace names, quotes, photos & LinkedIn links below with real references before publishing</span>
+    <div class="ref-grid">
+      <!-- REFERENCE 1 -->
+      <div class="ref-card">
+        <div class="ref-top">
+          <div class="ref-avatar">R1</div>
+          <div>
+            <div class="ref-name">Reference Name</div>
+            <div class="ref-title">Job Title, Company</div>
+          </div>
+        </div>
+        <p class="ref-quote">"Add a short quote here about working with Sheena — what she was like on the team, a project she contributed to, or a strength she brought."</p>
+        <a class="ref-linkedin" href="#" target="_blank">↗ linkedin.com/in/placeholder</a>
+      </div>
+      <!-- REFERENCE 2 -->
+      <div class="ref-card">
+        <div class="ref-top">
+          <div class="ref-avatar">R2</div>
+          <div>
+            <div class="ref-name">Reference Name</div>
+            <div class="ref-title">Job Title, Company</div>
+          </div>
+        </div>
+        <p class="ref-quote">"Add a second reference quote here. Two to three references is usually plenty for a portfolio site."</p>
+        <a class="ref-linkedin" href="#" target="_blank">↗ linkedin.com/in/placeholder</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- ASPIRATIONS ---------- -->
+<section id="aspirations">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <span class="eyebrow">05 · what's next</span>
+      <h2>Moving into data analytics</h2>
+    </div>
+    <p class="aspire-intro">I'm building on 13 years of insurance and financial services domain knowledge — learning Python and R, and applying them to the kind of data I already understand deeply: settlement, claims, and underwriting operations.</p>
+    <div class="proj-grid">
+      <!-- PROJECT PLACEHOLDER 1 -->
+      <div class="proj-card">
+        <div>
+          <span class="proj-tag">project 01</span>
+          <h4>Insurance Claims Trend Analysis</h4>
+          <p>Replace with a real project: dataset, tools used, and what you found.</p>
+        </div>
+        <span class="proj-status">◦ in progress</span>
+      </div>
+      <!-- PROJECT PLACEHOLDER 2 -->
+      <div class="proj-card">
+        <div>
+          <span class="proj-tag">project 02</span>
+          <h4>Bordereaux Data Pipeline</h4>
+          <p>Replace with a real project: dataset, tools used, and what you found.</p>
+        </div>
+        <span class="proj-status">◦ planned</span>
+      </div>
+      <!-- PROJECT PLACEHOLDER 3 -->
+      <div class="proj-card">
+        <div>
+          <span class="proj-tag">project 03</span>
+          <h4>Your next project</h4>
+          <p>Add a Kaggle-based or portfolio project once you've built one.</p>
+        </div>
+        <span class="proj-status">◦ planned</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- CONTACT ---------- -->
+<footer>
+  <div class="wrap reveal">
+    <div class="contact-box">
+      <h2>Let's talk</h2>
+      <p>Open to Java/backend engineering, architecture, technical BA, and data analytics roles.</p>
+      <a class="btn btn-primary" href="mailto:sheenamary2011@gmail.com">sheenamary2011@gmail.com</a>
+    </div>
+    <div class="foot-bottom">
+      <span>Sheena Mary — St. John's, NL, Canada</span>
+      <a href="https://linkedin.com/in/sheenamary" target="_blank">linkedin.com/in/sheenamary ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  els.forEach(el=>io.observe(el));
+
+  // Respect reduced motion
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(el=>el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
